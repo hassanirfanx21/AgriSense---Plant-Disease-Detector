@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriSense — AI Plant Disease Detector</title>
+  <meta name="description" content="Upload a photo of your plant leaf and instantly detect diseases using advanced AI. AgriSense uses deep learning to identify 38 plant disease classes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────────────────── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <span class="logo-leaf">🌿</span>
+      <span>Agri<span class="accent">Sense</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#analyzer">Analyzer</a>
+      <a href="#supported">Plants</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="badge-pill">🤖 AI-Powered · Deep Learning · Grad-CAM</div>
+    <h1 class="hero-title">
+      Detect Plant Diseases<br/>
+      <span class="gradient-text">Instantly with AI</span>
+    </h1>
+    <p class="hero-sub">
+      Upload any photo of your plant leaf — no matter the size — and our
+      MobileNetV2 model will identify the disease in seconds, with an
+      explainability heatmap showing exactly where it looked.
+    </p>
+    <div class="hero-cta">
+      <a href="#analyzer" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        Analyze My Plant
+      </a>
+      <a href="#supported" class="btn btn-ghost">See Supported Plants →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">38</span><span class="stat-lbl">Disease Classes</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><span class="stat-num">14</span><span class="stat-lbl">Plant Species</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><span class="stat-num">MV2</span><span class="stat-lbl">MobileNetV2 Model</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ── ABOUT ────────────────────────────────────────────────────────── -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Three steps to a diagnosis</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-icon">📸</div>
+        <div class="step-num">01</div>
+        <h3>Upload Photo</h3>
+        <p>Drag and drop or browse for any plant leaf photo. Any size, any format (JPG, PNG, WEBP).</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">🧠</div>
+        <div class="step-num">02</div>
+        <h3>AI Analysis</h3>
+        <p>Our MobileNetV2 model processes the image and identifies the disease from 38 possible classes.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">🔬</div>
+        <div class="step-num">03</div>
+        <h3>Heatmap Insight</h3>
+        <p>A Grad-CAM heatmap highlights exactly which regions of the leaf influenced the AI's decision.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ANALYZER ─────────────────────────────────────────────────────── -->
+<section class="analyzer-section" id="analyzer">
+  <div class="container">
+    <div class="section-label">Plant Analyzer</div>
+    <h2 class="section-title">Upload your plant photo</h2>
+
+    <!-- Upload Zone -->
+    <div class="upload-wrapper" id="uploadWrapper">
+      <div class="upload-zone" id="dropZone">
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <div class="upload-icon">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <p class="upload-title">Drop your leaf photo here</p>
+        <p class="upload-sub">or <button class="browse-btn" id="browseBtn">browse files</button></p>
+        <p class="upload-hint">Supports JPG, PNG, WEBP — any size</p>
+      </div>
+
+      <!-- Preview after file selected -->
+      <div class="preview-zone" id="previewZone" style="display:none;">
+        <img id="previewImg" src="" alt="Preview" />
+        <div class="preview-actions">
+          <button class="btn btn-primary" id="analyzeBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Analyze Disease
+          </button>
+          <button class="btn btn-ghost" id="resetBtn">Change Photo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+      <div class="spinner-ring"></div>
+      <p>Analyzing your plant …</p>
+      <p class="loading-sub">Running MobileNetV2 + Grad-CAM</p>
+    </div>
+
+    <!-- Results -->
+    <div class="results-section" id="resultsSection" style="display:none;">
+      <div class="result-header">
+        <div class="result-badge" id="resultBadge"></div>
+        <div>
+          <h3 class="result-plant" id="resultPlant"></h3>
+          <p class="result-condition" id="resultCondition"></p>
+        </div>
+        <div class="confidence-ring-wrap">
+          <svg class="confidence-ring" width="80" height="80" viewBox="0 0 80 80">
+            <circle class="ring-bg" cx="40" cy="40" r="34" />
+            <circle class="ring-fill" id="ringFill" cx="40" cy="40" r="34"
+              stroke-dasharray="213.6"
+              stroke-dashoffset="213.6" />
+          </svg>
+          <span class="ring-label" id="ringLabel">0%</span>
+        </div>
+      </div>
+
+      <div class="images-row">
+        <div class="img-card">
+          <div class="img-card-label">📷 Original Image</div>
+          <img id="origImg" src="" alt="Original plant image" />
+        </div>
+        <div class="img-card heatmap-card">
+          <div class="img-card-label">🔥 Grad-CAM Heatmap</div>
+          <img id="heatmapImg" src="" alt="Grad-CAM heatmap" />
+          <div class="heatmap-legend">
+            <span class="legend-item"><span class="dot dot-cold"></span>Low attention</span>
+            <span class="legend-item"><span class="dot dot-hot"></span>High attention</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-footer">
+        <button class="btn btn-primary" id="analyzeAnotherBtn">
+          🌱 Analyze Another Plant
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SUPPORTED PLANTS ─────────────────────────────────────────────── -->
+<section class="supported-section" id="supported">
+  <div class="container">
+    <div class="section-label">Coverage</div>
+    <h2 class="section-title">Plants we can diagnose</h2>
+    <p class="section-sub">AgriSense identifies diseases across 14 plant species and 38 disease classes.</p>
+
+    <div class="plants-grid">
+      {% set plant_icons = {
+        'Apple':       '🍎',
+        'Blueberry':   '🫐',
+        'Cherry':      '🍒',
+        'Corn Maize':  '🌽',
+        'Grape':       '🍇',
+        'Orange':      '🍊',
+        'Peach':       '🍑',
+        'Pepper bell': '🫑',
+        'Potato':      '🥔',
+        'Raspberry':   '🍓',
+        'Soybean':     '🌱',
+        'Squash':      '🎃',
+        'Strawberry':  '🍓',
+        'Tomato':      '🍅'
+      } %}
+      {% for plant in supported_plants %}
+      {% set icon = plant_icons.get(plant, '🌿') %}
+      <div class="plant-chip">
+        <span class="plant-emoji">{{ icon }}</span>
+        <span>{{ plant }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="disease-list-wrap">
+      <h3>All 38 detectable conditions</h3>
+      <div class="disease-tags">
+        {% set diseases = [
+          'Apple Scab','Black Rot (Apple)','Cedar Apple Rust','Apple Healthy',
+          'Blueberry Healthy','Powdery Mildew (Cherry)','Cherry Healthy',
+          'Cercospora / Gray Leaf Spot (Corn)','Common Rust (Corn)',
+          'Northern Leaf Blight (Corn)','Corn Healthy','Black Rot (Grape)',
+          'Esca / Black Measles (Grape)','Leaf Blight (Grape)','Grape Healthy',
+          'Huanglongbing / Citrus Greening (Orange)',
+          'Bacterial Spot (Peach)','Peach Healthy',
+          'Bacterial Spot (Pepper)','Pepper Healthy',
+          'Early Blight (Potato)','Late Blight (Potato)','Potato Healthy',
+          'Raspberry Healthy','Soybean Healthy','Powdery Mildew (Squash)',
+          'Leaf Scorch (Strawberry)','Strawberry Healthy',
+          'Bacterial Spot (Tomato)','Early Blight (Tomato)',
+          'Late Blight (Tomato)','Leaf Mold (Tomato)',
+          'Septoria Leaf Spot (Tomato)','Spider Mites (Tomato)',
+          'Target Spot (Tomato)','Yellow Leaf Curl Virus (Tomato)',
+          'Tomato Mosaic Virus','Tomato Healthy'
+        ] %}
+        {% for d in diseases %}
+        <span class="disease-tag {% if 'Healthy' in d %}tag-healthy{% else %}tag-disease{% endif %}">{{ d }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <p>🌿 <strong>AgriSense</strong> — AI Plant Disease Detection · Built with MobileNetV2 &amp; Grad-CAM</p>
+    <p class="footer-sub">Powered by TensorFlow · Flask · Transfer Learning</p>
+  </div>
+</footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>
